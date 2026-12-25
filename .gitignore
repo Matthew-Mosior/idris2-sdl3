@@ -1,0 +1,14 @@
+build/
+/lib/
+/vendor/
+*.ttc
+*.ttm
+*.so
+*.dylib
+support/test-native
+support/test-callback-bridge
+support/test-thread-bridge
+support/test-async-bridge
+support/test-platform-bridge
+support/test-remaining-bridge
+/support/.native-config

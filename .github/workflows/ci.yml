@@ -1,0 +1,80 @@
+name: SDL3 Core release checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: make verify check-mocks check-sanitizers check-tools
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-14]
+        sdl: [release-3.4.0, release-3.4.18]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: libsdl-org/SDL
+          ref: ${{ matrix.sdl }}
+          path: vendor/SDL
+      - name: Install GNU coreutils (macOS)
+        if: runner.os == 'macOS'
+        run: brew install coreutils
+      - name: Build SDL
+        run: |
+          cmake -S vendor/SDL -B vendor/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/vendor/install" -DSDL_TESTS=OFF -DSDL_TEST_LIBRARY=OFF
+          cmake --build vendor/build --parallel 2
+          cmake --install vendor/build
+      - name: Native integration
+        env:
+          SDL_VIDEO_DRIVER: dummy
+          SDL_AUDIO_DRIVER: dummy
+        run: |
+          export PKG_CONFIG_PATH="$PWD/vendor/install/lib/pkgconfig:$PWD/vendor/install/lib64/pkgconfig"
+          export LD_LIBRARY_PATH="$PWD/vendor/install/lib:$PWD/vendor/install/lib64"
+          export DYLD_LIBRARY_PATH="$PWD/vendor/install/lib"
+          make verify
+          make check-tools
+          make native-check
+          make -C support test
+  idris:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container: ghcr.io/stefan-hoeck/idris2-pack:latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: libsdl-org/SDL
+          ref: release-3.4.0
+          path: vendor/SDL
+      - name: Build dependencies
+        run: |
+          apt-get update
+          apt-get install -y cmake pkg-config build-essential bash coreutils
+          cmake -S vendor/SDL -B vendor/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/vendor/install" -DSDL_TESTS=OFF -DSDL_TEST_LIBRARY=OFF
+          cmake --build vendor/build --parallel 2
+          cmake --install vendor/build
+      - name: Build and test
+        env:
+          SDL_VIDEO_DRIVER: dummy
+          SDL_AUDIO_DRIVER: dummy
+        run: |
+          export PKG_CONFIG_PATH="$PWD/vendor/install/lib/pkgconfig:$PWD/vendor/install/lib64/pkgconfig"
+          export LD_LIBRARY_PATH="$PWD/vendor/install/lib:$PWD/vendor/install/lib64"
+          pack switch nightly-261223
+          # Approve the checked-out local library's reviewed native build hook.
+          # No write token or deployment credentials are made available here.
+          printf 'yes\nyes\n' | pack install sdl3
+          make test
+          make check-examples
+          make native-check
