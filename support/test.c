@@ -888,7 +888,7 @@ static void audio_checks(void)
     assert(dst[0] == 0 && dst[1] == 128 && dst[2] == 255 && dst[3] == 64);
     idris_sdl3_destroyAudioStream(stream);
 
-    assert(SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "dummy"));
+    assert(SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE));
     assert(idris_sdl3_initSubSystem(SDL_INIT_AUDIO));
     char *driver = idris_sdl3_currentAudioDriver();
     assert(driver && strcmp(driver, "dummy") == 0);

@@ -122,7 +122,7 @@ deviceAudioChecks = do
   bad !(getAudioDevices Playback)
   drivers <- ok !getAudioDrivers
   assert "dummy driver compiled" (elem "dummy" drivers)
-  ok !(setHint "SDL_AUDIO_DRIVER" "dummy")
+  ok !(setHintWithPriority "SDL_AUDIO_DRIVER" "dummy" Override)
   f <- audioFormat PCM_S16
   let spec = MkAudioSpec f 1 8000
   ok !(withSDL [SDL3.Init.Audio] $ do
