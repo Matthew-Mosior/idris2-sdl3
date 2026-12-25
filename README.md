@@ -893,14 +893,6 @@ See [Validation](docs/Validation.md) for recorded validation results.
 - The library does not bind every SDL function or every specialized
   platform integration. See the coverage document for details.
 
-The Core release candidate defines the intended managed source API.
-Its declaration inventory is not a semantic compatibility proof.
-Raw, internal and explicitly unsafe APIs are outside the managed
-stability contract.
-
-See [Release candidate](docs/ReleaseCandidate.md) for the
-compatibility policy and release gates.
-
 ## License
 
 [BSD-3-Clause](LICENSE). SDL is separately licensed by its upstream
