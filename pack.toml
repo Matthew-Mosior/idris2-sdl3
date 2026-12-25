@@ -1,0 +1,95 @@
+[custom.all.sdl3]
+type = "local"
+path = "."
+ipkg = "sdl3.ipkg"
+packagePath = true
+
+[custom.all.sdl3-test]
+type = "local"
+path = "test"
+ipkg = "sdl3-test.ipkg"
+
+[custom.all.sdl3-profile]
+type = "local"
+path = "profile"
+ipkg = "sdl3-profile.ipkg"
+
+[custom.all.sdl3-window-example]
+type = "local"
+path = "examples/window"
+ipkg = "window.ipkg"
+
+[custom.all.sdl3-render-example]
+type = "local"
+path = "examples/render"
+ipkg = "render.ipkg"
+
+[custom.all.sdl3-surface-example]
+type = "local"
+path = "examples/surface"
+ipkg = "surface.ipkg"
+
+[custom.all.sdl3-events-example]
+type = "local"
+path = "examples/events"
+ipkg = "events.ipkg"
+
+[custom.all.sdl3-devices-example]
+type = "local"
+path = "examples/devices"
+ipkg = "devices.ipkg"
+
+[custom.all.sdl3-audio-example]
+type = "local"
+path = "examples/audio"
+ipkg = "audio.ipkg"
+
+[custom.all.sdl3-gpu-example]
+type = "local"
+path = "examples/gpu"
+ipkg = "gpu.ipkg"
+
+[custom.all.sdl3-compute-example]
+type = "local"
+path = "examples/compute"
+ipkg = "compute.ipkg"
+
+[custom.all.sdl3-iostream-example]
+type = "local"
+path = "examples/iostream"
+ipkg = "iostream.ipkg"
+
+[custom.all.sdl3-filesystem-example]
+type = "local"
+path = "examples/filesystem"
+ipkg = "filesystem.ipkg"
+
+[custom.all.sdl3-storage-example]
+type = "local"
+path = "examples/storage"
+ipkg = "storage.ipkg"
+
+[custom.all.sdl3-callbacks-example]
+type = "local"
+path = "examples/callbacks"
+ipkg = "callbacks.ipkg"
+
+[custom.all.sdl3-threading-example]
+type = "local"
+path = "examples/threading"
+ipkg = "threading.ipkg"
+
+[custom.all.sdl3-asyncio-example]
+type = "local"
+path = "examples/asyncio"
+ipkg = "asyncio.ipkg"
+
+[custom.all.sdl3-lifecycle-example]
+type = "local"
+path = "examples/lifecycle"
+ipkg = "lifecycle.ipkg"
+
+[custom.all.sdl3-remaining-example]
+type = "local"
+path = "examples/remaining"
+ipkg = "remaining.ipkg"

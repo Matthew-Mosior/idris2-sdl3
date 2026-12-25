@@ -1,0 +1,12 @@
+#ifndef SDL3_IDRIS_H
+#define SDL3_IDRIS_H
+#include <stdint.h>
+#include <SDL3/SDL.h>
+#if SDL_VERSION < IDRIS_SDL3_MIN_VERSION || SDL_VERSION >= IDRIS_SDL3_MAX_VERSION_EXCLUSIVE
+#error "SDL headers must be version 3.4.0 or later in major version 3"
+#endif
+
+typedef struct IdrisSDLNativeTask {
+    SDL_ThreadFunction entry;
+    void *userdata;
+} IdrisSDLNativeTask;

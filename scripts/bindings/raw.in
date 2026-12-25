@@ -1,0 +1,5 @@
+module SDL3.Raw
+
+import Data.Linear.Ref1
+
+%default total

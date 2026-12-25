@@ -1,0 +1,221 @@
+module SDL3.GPU.Formats
+
+%default total
+
+||| Named SDL 3.4 GPU texture formats, including compressed and depth formats.
+|||
+public export
+data NamedGPUTextureFormat
+  = GPU_A8_UNORM
+  | GPU_R8_UNORM
+  | GPU_R8G8_UNORM
+  | GPU_R8G8B8A8_UNORM
+  | GPU_R16_UNORM
+  | GPU_R16G16_UNORM
+  | GPU_R16G16B16A16_UNORM
+  | GPU_R10G10B10A2_UNORM
+  | GPU_B5G6R5_UNORM
+  | GPU_B5G5R5A1_UNORM
+  | GPU_B4G4R4A4_UNORM
+  | GPU_B8G8R8A8_UNORM
+  | GPU_BC1_RGBA_UNORM
+  | GPU_BC2_RGBA_UNORM
+  | GPU_BC3_RGBA_UNORM
+  | GPU_BC4_R_UNORM
+  | GPU_BC5_RG_UNORM
+  | GPU_BC7_RGBA_UNORM
+  | GPU_BC6H_RGB_FLOAT
+  | GPU_BC6H_RGB_UFLOAT
+  | GPU_R8_SNORM
+  | GPU_R8G8_SNORM
+  | GPU_R8G8B8A8_SNORM
+  | GPU_R16_SNORM
+  | GPU_R16G16_SNORM
+  | GPU_R16G16B16A16_SNORM
+  | GPU_R16_FLOAT
+  | GPU_R16G16_FLOAT
+  | GPU_R16G16B16A16_FLOAT
+  | GPU_R32_FLOAT
+  | GPU_R32G32_FLOAT
+  | GPU_R32G32B32A32_FLOAT
+  | GPU_R11G11B10_UFLOAT
+  | GPU_R8_UINT
+  | GPU_R8G8_UINT
+  | GPU_R8G8B8A8_UINT
+  | GPU_R16_UINT
+  | GPU_R16G16_UINT
+  | GPU_R16G16B16A16_UINT
+  | GPU_R32_UINT
+  | GPU_R32G32_UINT
+  | GPU_R32G32B32A32_UINT
+  | GPU_R8_INT
+  | GPU_R8G8_INT
+  | GPU_R8G8B8A8_INT
+  | GPU_R16_INT
+  | GPU_R16G16_INT
+  | GPU_R16G16B16A16_INT
+  | GPU_R32_INT
+  | GPU_R32G32_INT
+  | GPU_R32G32B32A32_INT
+  | GPU_R8G8B8A8_UNORM_SRGB
+  | GPU_B8G8R8A8_UNORM_SRGB
+  | GPU_BC1_RGBA_UNORM_SRGB
+  | GPU_BC2_RGBA_UNORM_SRGB
+  | GPU_BC3_RGBA_UNORM_SRGB
+  | GPU_BC7_RGBA_UNORM_SRGB
+  | GPU_D16_UNORM
+  | GPU_D24_UNORM
+  | GPU_D32_FLOAT
+  | GPU_D24_UNORM_S8_UINT
+  | GPU_D32_FLOAT_S8_UINT
+  | GPU_ASTC_4x4_UNORM
+  | GPU_ASTC_5x4_UNORM
+  | GPU_ASTC_5x5_UNORM
+  | GPU_ASTC_6x5_UNORM
+  | GPU_ASTC_6x6_UNORM
+  | GPU_ASTC_8x5_UNORM
+  | GPU_ASTC_8x6_UNORM
+  | GPU_ASTC_8x8_UNORM
+  | GPU_ASTC_10x5_UNORM
+  | GPU_ASTC_10x6_UNORM
+  | GPU_ASTC_10x8_UNORM
+  | GPU_ASTC_10x10_UNORM
+  | GPU_ASTC_12x10_UNORM
+  | GPU_ASTC_12x12_UNORM
+  | GPU_ASTC_4x4_UNORM_SRGB
+  | GPU_ASTC_5x4_UNORM_SRGB
+  | GPU_ASTC_5x5_UNORM_SRGB
+  | GPU_ASTC_6x5_UNORM_SRGB
+  | GPU_ASTC_6x6_UNORM_SRGB
+  | GPU_ASTC_8x5_UNORM_SRGB
+  | GPU_ASTC_8x6_UNORM_SRGB
+  | GPU_ASTC_8x8_UNORM_SRGB
+  | GPU_ASTC_10x5_UNORM_SRGB
+  | GPU_ASTC_10x6_UNORM_SRGB
+  | GPU_ASTC_10x8_UNORM_SRGB
+  | GPU_ASTC_10x10_UNORM_SRGB
+  | GPU_ASTC_12x10_UNORM_SRGB
+  | GPU_ASTC_12x12_UNORM_SRGB
+  | GPU_ASTC_4x4_FLOAT
+  | GPU_ASTC_5x4_FLOAT
+  | GPU_ASTC_5x5_FLOAT
+  | GPU_ASTC_6x5_FLOAT
+  | GPU_ASTC_6x6_FLOAT
+  | GPU_ASTC_8x5_FLOAT
+  | GPU_ASTC_8x6_FLOAT
+  | GPU_ASTC_8x8_FLOAT
+  | GPU_ASTC_10x5_FLOAT
+  | GPU_ASTC_10x6_FLOAT
+  | GPU_ASTC_10x8_FLOAT
+  | GPU_ASTC_10x10_FLOAT
+  | GPU_ASTC_12x10_FLOAT
+  | GPU_ASTC_12x12_FLOAT
+
+||| Converts a named format into a stable shim selector, not an SDL enum.
+|||
+export
+gpuTextureFormatTag : NamedGPUTextureFormat -> Bits32
+gpuTextureFormatTag GPU_A8_UNORM = 0
+gpuTextureFormatTag GPU_R8_UNORM = 1
+gpuTextureFormatTag GPU_R8G8_UNORM = 2
+gpuTextureFormatTag GPU_R8G8B8A8_UNORM = 3
+gpuTextureFormatTag GPU_R16_UNORM = 4
+gpuTextureFormatTag GPU_R16G16_UNORM = 5
+gpuTextureFormatTag GPU_R16G16B16A16_UNORM = 6
+gpuTextureFormatTag GPU_R10G10B10A2_UNORM = 7
+gpuTextureFormatTag GPU_B5G6R5_UNORM = 8
+gpuTextureFormatTag GPU_B5G5R5A1_UNORM = 9
+gpuTextureFormatTag GPU_B4G4R4A4_UNORM = 10
+gpuTextureFormatTag GPU_B8G8R8A8_UNORM = 11
+gpuTextureFormatTag GPU_BC1_RGBA_UNORM = 12
+gpuTextureFormatTag GPU_BC2_RGBA_UNORM = 13
+gpuTextureFormatTag GPU_BC3_RGBA_UNORM = 14
+gpuTextureFormatTag GPU_BC4_R_UNORM = 15
+gpuTextureFormatTag GPU_BC5_RG_UNORM = 16
+gpuTextureFormatTag GPU_BC7_RGBA_UNORM = 17
+gpuTextureFormatTag GPU_BC6H_RGB_FLOAT = 18
+gpuTextureFormatTag GPU_BC6H_RGB_UFLOAT = 19
+gpuTextureFormatTag GPU_R8_SNORM = 20
+gpuTextureFormatTag GPU_R8G8_SNORM = 21
+gpuTextureFormatTag GPU_R8G8B8A8_SNORM = 22
+gpuTextureFormatTag GPU_R16_SNORM = 23
+gpuTextureFormatTag GPU_R16G16_SNORM = 24
+gpuTextureFormatTag GPU_R16G16B16A16_SNORM = 25
+gpuTextureFormatTag GPU_R16_FLOAT = 26
+gpuTextureFormatTag GPU_R16G16_FLOAT = 27
+gpuTextureFormatTag GPU_R16G16B16A16_FLOAT = 28
+gpuTextureFormatTag GPU_R32_FLOAT = 29
+gpuTextureFormatTag GPU_R32G32_FLOAT = 30
+gpuTextureFormatTag GPU_R32G32B32A32_FLOAT = 31
+gpuTextureFormatTag GPU_R11G11B10_UFLOAT = 32
+gpuTextureFormatTag GPU_R8_UINT = 33
+gpuTextureFormatTag GPU_R8G8_UINT = 34
+gpuTextureFormatTag GPU_R8G8B8A8_UINT = 35
+gpuTextureFormatTag GPU_R16_UINT = 36
+gpuTextureFormatTag GPU_R16G16_UINT = 37
+gpuTextureFormatTag GPU_R16G16B16A16_UINT = 38
+gpuTextureFormatTag GPU_R32_UINT = 39
+gpuTextureFormatTag GPU_R32G32_UINT = 40
+gpuTextureFormatTag GPU_R32G32B32A32_UINT = 41
+gpuTextureFormatTag GPU_R8_INT = 42
+gpuTextureFormatTag GPU_R8G8_INT = 43
+gpuTextureFormatTag GPU_R8G8B8A8_INT = 44
+gpuTextureFormatTag GPU_R16_INT = 45
+gpuTextureFormatTag GPU_R16G16_INT = 46
+gpuTextureFormatTag GPU_R16G16B16A16_INT = 47
+gpuTextureFormatTag GPU_R32_INT = 48
+gpuTextureFormatTag GPU_R32G32_INT = 49
+gpuTextureFormatTag GPU_R32G32B32A32_INT = 50
+gpuTextureFormatTag GPU_R8G8B8A8_UNORM_SRGB = 51
+gpuTextureFormatTag GPU_B8G8R8A8_UNORM_SRGB = 52
+gpuTextureFormatTag GPU_BC1_RGBA_UNORM_SRGB = 53
+gpuTextureFormatTag GPU_BC2_RGBA_UNORM_SRGB = 54
+gpuTextureFormatTag GPU_BC3_RGBA_UNORM_SRGB = 55
+gpuTextureFormatTag GPU_BC7_RGBA_UNORM_SRGB = 56
+gpuTextureFormatTag GPU_D16_UNORM = 57
+gpuTextureFormatTag GPU_D24_UNORM = 58
+gpuTextureFormatTag GPU_D32_FLOAT = 59
+gpuTextureFormatTag GPU_D24_UNORM_S8_UINT = 60
+gpuTextureFormatTag GPU_D32_FLOAT_S8_UINT = 61
+gpuTextureFormatTag GPU_ASTC_4x4_UNORM = 62
+gpuTextureFormatTag GPU_ASTC_5x4_UNORM = 63
+gpuTextureFormatTag GPU_ASTC_5x5_UNORM = 64
+gpuTextureFormatTag GPU_ASTC_6x5_UNORM = 65
+gpuTextureFormatTag GPU_ASTC_6x6_UNORM = 66
+gpuTextureFormatTag GPU_ASTC_8x5_UNORM = 67
+gpuTextureFormatTag GPU_ASTC_8x6_UNORM = 68
+gpuTextureFormatTag GPU_ASTC_8x8_UNORM = 69
+gpuTextureFormatTag GPU_ASTC_10x5_UNORM = 70
+gpuTextureFormatTag GPU_ASTC_10x6_UNORM = 71
+gpuTextureFormatTag GPU_ASTC_10x8_UNORM = 72
+gpuTextureFormatTag GPU_ASTC_10x10_UNORM = 73
+gpuTextureFormatTag GPU_ASTC_12x10_UNORM = 74
+gpuTextureFormatTag GPU_ASTC_12x12_UNORM = 75
+gpuTextureFormatTag GPU_ASTC_4x4_UNORM_SRGB = 76
+gpuTextureFormatTag GPU_ASTC_5x4_UNORM_SRGB = 77
+gpuTextureFormatTag GPU_ASTC_5x5_UNORM_SRGB = 78
+gpuTextureFormatTag GPU_ASTC_6x5_UNORM_SRGB = 79
+gpuTextureFormatTag GPU_ASTC_6x6_UNORM_SRGB = 80
+gpuTextureFormatTag GPU_ASTC_8x5_UNORM_SRGB = 81
+gpuTextureFormatTag GPU_ASTC_8x6_UNORM_SRGB = 82
+gpuTextureFormatTag GPU_ASTC_8x8_UNORM_SRGB = 83
+gpuTextureFormatTag GPU_ASTC_10x5_UNORM_SRGB = 84
+gpuTextureFormatTag GPU_ASTC_10x6_UNORM_SRGB = 85
+gpuTextureFormatTag GPU_ASTC_10x8_UNORM_SRGB = 86
+gpuTextureFormatTag GPU_ASTC_10x10_UNORM_SRGB = 87
+gpuTextureFormatTag GPU_ASTC_12x10_UNORM_SRGB = 88
+gpuTextureFormatTag GPU_ASTC_12x12_UNORM_SRGB = 89
+gpuTextureFormatTag GPU_ASTC_4x4_FLOAT = 90
+gpuTextureFormatTag GPU_ASTC_5x4_FLOAT = 91
+gpuTextureFormatTag GPU_ASTC_5x5_FLOAT = 92
+gpuTextureFormatTag GPU_ASTC_6x5_FLOAT = 93
+gpuTextureFormatTag GPU_ASTC_6x6_FLOAT = 94
+gpuTextureFormatTag GPU_ASTC_8x5_FLOAT = 95
+gpuTextureFormatTag GPU_ASTC_8x6_FLOAT = 96
+gpuTextureFormatTag GPU_ASTC_8x8_FLOAT = 97
+gpuTextureFormatTag GPU_ASTC_10x5_FLOAT = 98
+gpuTextureFormatTag GPU_ASTC_10x6_FLOAT = 99
+gpuTextureFormatTag GPU_ASTC_10x8_FLOAT = 100
+gpuTextureFormatTag GPU_ASTC_10x10_FLOAT = 101
+gpuTextureFormatTag GPU_ASTC_12x10_FLOAT = 102
+gpuTextureFormatTag GPU_ASTC_12x12_FLOAT = 103

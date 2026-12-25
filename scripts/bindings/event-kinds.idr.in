@@ -1,0 +1,37 @@
+module SDL3.Events.Kinds
+
+%default total
+
+||| Native event classification. Unrecognized event codes remain available in Event.
+|||
+public export
+data EventKind
+  = UnknownKind
+  | UserKind
+@EVENT_DECLS@
+
+||| Maps an event kind to its stable shim tag.
+|||
+public export
+eventKindTag : EventKind -> Bits32
+eventKindTag UnknownKind = 0
+eventKindTag UserKind = 1
+@EVENT_ENCODE@
+
+||| Decodes a stable shim tag, preserving unknown kinds.
+|||
+public export
+decodeEventKind : Bits32 -> EventKind
+decodeEventKind 1 = UserKind
+@EVENT_DECODE@
+decodeEventKind _ = UnknownKind
+
+public export
+Eq EventKind where
+  x == y = eventKindTag x == eventKindTag y
+
+public export
+Show EventKind where
+  show UnknownKind = "UnknownKind"
+  show UserKind = "UserKind"
+@EVENT_SHOW@

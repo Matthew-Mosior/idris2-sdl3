@@ -1,0 +1,24 @@
+
+||| Enumerates synchronously using a non-retained borrowed entry callback.
+|||
+export
+%foreign "C:idris_sdl3_fsEnumerateDirectory,libsdl3-idris"
+prim__fsEnumerateDirectory : String -> (AnyPtr -> PrimIO Bits32) -> PrimIO Bits32
+
+||| Enumerates storage entries synchronously using a borrowed callback.
+|||
+export
+%foreign "C:idris_sdl3_storageEnumerateDirectory,libsdl3-idris"
+prim__storageEnumerateDirectory : AnyPtr -> String -> (AnyPtr -> PrimIO Bits32) -> PrimIO Bits32
+
+||| Invokes a non-retained callback synchronously on the calling thread.
+|||
+export
+%foreign "C:idris_sdl3_callbackProbe,libsdl3-idris"
+prim__callbackProbe : (Bits32 -> PrimIO Bits32) -> Bits32 -> PrimIO Bits32
+
+||| Reads nanosecond ticks in the real-world linear state thread.
+|||
+export
+ticksNS1 : F1 World Bits64
+ticksNS1 = ffi prim__ticksNS

@@ -1,0 +1,7 @@
+package sdl3-test
+version = 0.1.0
+sourcedir = "src"
+depends = base, sdl3
+modules = VideoChecks, RenderChecks, SurfaceChecks, EventChecks, DeviceChecks, AudioChecks, GPUChecks, IOChecks, FilesystemChecks, StorageChecks, CallbackChecks, ThreadingChecks, AsyncIOChecks, LifecycleChecks, RemainingChecks, ReleaseChecks
+main = Main
+executable = sdl3-test

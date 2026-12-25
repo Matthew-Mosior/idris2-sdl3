@@ -1,0 +1,6 @@
+package sdl3-compute-example
+version = 0.1.0
+sourcedir = "src"
+depends = base, sdl3
+main = Main
+executable = sdl3-compute-example

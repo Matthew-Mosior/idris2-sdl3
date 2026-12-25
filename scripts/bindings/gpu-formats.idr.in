@@ -1,0 +1,15 @@
+module SDL3.GPU.Formats
+
+%default total
+
+||| Named SDL 3.4 GPU texture formats, including compressed and depth formats.
+|||
+public export
+data NamedGPUTextureFormat
+@GPU_DECLS@
+
+||| Converts a named format into a stable shim selector, not an SDL enum.
+|||
+export
+gpuTextureFormatTag : NamedGPUTextureFormat -> Bits32
+@GPU_ENCODE@
