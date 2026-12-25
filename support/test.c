@@ -1051,7 +1051,8 @@ static void threading_checks(void)
     assert(!idris_sdl3_threadStartStatus("", 0, 0));
     assert(!idris_sdl3_threadStartStatus("bad", 60001, 0));
     void *thread = idris_sdl3_threadStartStatus("status", 0, -42);
-    assert(thread && idris_sdl3_threadID(thread));
+    if (!thread) fprintf(stderr, "Unable to create status worker: %s\n", SDL_GetError());
+    assert(thread);
     char *name = idris_sdl3_threadName(thread);
     assert(name && strcmp(name, "status") == 0);
     idris_sdl3_free(name);
@@ -1098,6 +1099,23 @@ static void threading_checks(void)
     thread = idris_sdl3_threadStartJob("signal", 2, sem, 1, 0);
     assert(thread && idris_sdl3_waitSemaphoreTimeout(sem, 5000));
     idris_sdl3_threadDestroy(thread);
+    /* Keep the worker waiting while its native thread ID becomes available.
+     * Successful creation does not guarantee that the worker has run yet. */
+    thread = idris_sdl3_threadStartJob("identity", 3, sem, 10000, 0);
+    if (!thread) fprintf(stderr, "Unable to create identity worker: %s\n", SDL_GetError());
+    assert(thread);
+    uint64_t worker_id = 0;
+    for (unsigned attempt = 0; attempt < 1000; ++attempt) {
+        worker_id = idris_sdl3_threadID(thread);
+        if (worker_id) break;
+        idris_sdl3_delay(1);
+    }
+    assert(worker_id && worker_id != idris_sdl3_currentThreadID());
+    idris_sdl3_signalSemaphore(sem);
+    assert(idris_sdl3_threadJoin(thread) == 0);
+    assert(!idris_sdl3_threadID(thread));
+    idris_sdl3_threadDestroy(thread);
+
     thread = idris_sdl3_threadStartJob("wait", 3, sem, 0, 0);
     assert(thread && idris_sdl3_threadJoin(thread) == 1);
     idris_sdl3_threadDestroy(thread);

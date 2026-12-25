@@ -23,6 +23,16 @@ assert : String -> Bool -> IO ()
 assert _ True = pure ()
 assert label False = die ("FAILED: threading " ++ label)
 
+||| Waits for native thread identity publication with bounded retries.
+|||
+awaitWorkerID : Nat -> NativeThread -> IO Bits64
+awaitWorkerID Z worker = ok !(nativeThreadID worker)
+awaitWorkerID (S retries) worker = do
+  workerID <- ok !(nativeThreadID worker)
+  if workerID /= 0 then pure workerID else do
+    delay 1
+    awaitWorkerID retries worker
+
 ||| Checks thread state, cached join status, name and bounded jobs.
 |||
 threadChecks : IO ()
@@ -32,7 +42,6 @@ threadChecks = do
   bad !(withNativeThread "oversized" 60001 0 (\_ => pure (Right ())))
   escaped <- ok !(withNativeThread "sdl3-status" 1 (-23) $ \worker => do
     assert "worker name" (!(ok !(nativeThreadName worker)) == Just "sdl3-status")
-    assert "worker ID" (!(ok !(nativeThreadID worker)) /= 0)
     bad !shutdown
     assert "signed status" (!(ok !(joinNativeThread worker)) == -23)
     assert "cached join" (!(ok !(joinNativeThread worker)) == -23)
@@ -94,9 +103,13 @@ semaphoreChecks = do
       assert "signal worker" (!(ok !(waitSemaphoreTimeout sem 5000)))
       assert "signal status" (!(ok !(joinNativeThread worker)) == 0)
       pure (Right ()))
-    ok !(withSemaphoreWaitWorker sem "wait" 5000 $ \worker => do
+    ok !(withSemaphoreWaitWorker sem "wait" 10000 $ \worker => do
+      parentID <- currentThreadID
+      workerID <- awaitWorkerID 1000 worker
+      assert "worker ID" (workerID /= 0 && workerID /= parentID)
       ok !(signalSemaphore sem)
       assert "wait status" (!(ok !(joinNativeThread worker)) == 0)
+      assert "joined worker ID unavailable" (!(ok !(nativeThreadID worker)) == 0)
       pure (Right ()))
     ok !(withSemaphoreWaitWorker sem "timeout" 0 $ \worker => do
       assert "wait timeout status" (!(ok !(joinNativeThread worker)) == 1)
