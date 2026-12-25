@@ -61,7 +61,12 @@ jobs:
         run: |
           apt-get update
           apt-get install -y cmake pkg-config build-essential bash coreutils
-          cmake -S vendor/SDL -B vendor/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/vendor/install" -DSDL_TESTS=OFF -DSDL_TEST_LIBRARY=OFF
+          cmake -S vendor/SDL -B vendor/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$PWD/vendor/install" \
+            -DSDL_TESTS=OFF \
+            -DSDL_TEST_LIBRARY=OFF \
+            -DSDL_UNIX_CONSOLE_BUILD=ON
           cmake --build vendor/build --parallel 2
           cmake --install vendor/build
       - name: Build and test
