@@ -6,7 +6,6 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/sdl3-tools.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-read_release
 command_words "${CC:-cc}"
 compiler=("${command_parts[@]}")
 
@@ -97,7 +96,7 @@ echo "PASS: all registered examples and profile discovered"
 # A minimal independent checkout is sufficient for this negative test.
 mkdir -p "$tmp/tree/support" "$tmp/tree/docs"
 cp -R "$root/scripts" "$root/src" "$tmp/tree/"
-cp "$root/release.json" "$root/sdl3.ipkg" "$tmp/tree/"
+cp "$root/sdl3.ipkg" "$tmp/tree/"
 cp "$root/support/sdl3-idris.c" "$root/support/sdl3-idris.h" "$tmp/tree/support/"
 printf '\n-- Intentional regression fixture\n' >> "$tmp/tree/src/SDL3/Raw.idr"
 cp "$tmp/tree/src/SDL3/Raw.idr" "$tmp/drifted"
@@ -107,6 +106,40 @@ fi
 grep -q 'Generated files drifted' "$tmp/diagnostic" || { cat "$tmp/diagnostic" >&2; fail "Unexpected drift diagnostic"; }
 cmp "$tmp/drifted" "$tmp/tree/src/SDL3/Raw.idr" || fail "Source verification modified drifted file"
 echo "PASS: source verification is read-only on generated drift"
+
+# The package file is the sole source of the numeric version. Verify
+# generation with changed and invalid metadata in the independent tree.
+fixture_version=9.876.543
+if [[ $(ipkg_field "$root/sdl3.ipkg" version) == "$fixture_version" ]]; then
+    fixture_version=9.876.544
+fi
+cp "$tmp/tree/sdl3.ipkg" "$tmp/original-ipkg"
+awk -v version="$fixture_version" '
+    /^version[[:space:]]*=/ { print "version = " version; next }
+    { print }
+' "$tmp/original-ipkg" > "$tmp/tree/sdl3.ipkg"
+"$tmp/tree/scripts/generate-bindings.sh" --output-dir "$tmp/versioned"
+grep -Fxq "generatedPackageVersion = \"$fixture_version\"" "$tmp/versioned/src/SDL3/Raw.idr" ||
+    fail "Package version did not reach Idris2"
+grep -Fxq "generatedReleaseLabel = \"$fixture_version\"" "$tmp/versioned/src/SDL3/Raw.idr" ||
+    fail "Release label did not follow package version"
+if grep -q "IDRIS_SDL3_ABI_FINGERPRINT UINT64_C($hex)" "$tmp/versioned/support/sdl3-idris.h"; then
+    fail "Package version edit did not change the ABI fingerprint"
+fi
+printf '\nversion = 1.2.3\n' >> "$tmp/tree/sdl3.ipkg"
+if "$tmp/tree/scripts/generate-bindings.sh" --output-dir "$tmp/invalid" > "$tmp/diagnostic" 2>&1; then
+    fail "Generator accepted duplicate package versions"
+fi
+grep -q 'Unable to read a unique version' "$tmp/diagnostic" ||
+    { cat "$tmp/diagnostic" >&2; fail "Unexpected package version diagnostic"; }
+awk '!/^version[[:space:]]*=/' "$tmp/original-ipkg" > "$tmp/tree/sdl3.ipkg"
+if "$tmp/tree/scripts/generate-bindings.sh" --output-dir "$tmp/invalid" > "$tmp/diagnostic" 2>&1; then
+    fail "Generator accepted a missing package version"
+fi
+grep -q 'Invalid or missing numeric package version' "$tmp/diagnostic" ||
+    { cat "$tmp/diagnostic" >&2; fail "Unexpected package version diagnostic"; }
+cp "$tmp/original-ipkg" "$tmp/tree/sdl3.ipkg"
+echo "PASS: binding metadata follows sdl3.ipkg and rejects missing or duplicate versions"
 
 # The paired event/GPU tables must change both sides of the FFI together.
 # Regeneration takes its inputs from the copied tree, not the live checkout.

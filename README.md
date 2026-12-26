@@ -247,7 +247,7 @@ flowchart TD
     T["Audited wrapper and selector tables"] --> G["generate-bindings.sh"]
     U["C and Idris2 templates"] --> G
     C["Native bridge implementations"] --> G
-    M["release.json"] --> G
+    M["sdl3.ipkg version and Bash compatibility policy"] --> G
     G --> R["src/SDL3/Raw.idr"]
     G --> H["support/sdl3-idris.h"]
     G --> S["support/sdl3-idris.c"]

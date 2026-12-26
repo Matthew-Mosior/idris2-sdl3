@@ -12,22 +12,8 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/sdl3-verify.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-read_release
-
-ipkg_field() {
-    awk -v key="$2" '
-        $0 ~ "^" key "[[:space:]]*=" {
-            sub(/^[^=]*=[[:space:]]*/,""); sub(/[[:space:]]*$/,"")
-            sub(/^"/,""); sub(/"$/,""); print
-            if (++n > 1) exit 1
-        }
-    ' "$1"
-}
-
-[[ $(ipkg_field "$root/sdl3.ipkg" version) == "$package_version" ]] ||
-    fail "Release and package versions disagree"
 [[ $minimum_sdl_code == 3004000 && $maximum_sdl_code_exclusive == 4000000 ]] ||
-    fail "Review the release compatibility policy before changing SDL bounds"
+    fail "Review the SDL compatibility policy before changing SDL bounds"
 
 "$root/scripts/generate-bindings.sh" --output-dir "$tmp/generated"
 drift=""

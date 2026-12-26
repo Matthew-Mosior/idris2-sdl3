@@ -50,10 +50,13 @@ reviewing source compatibility and the native ABI.
 
 The C and Idris2 preamble and callback-tail templates are combined
 with the existing native bridge implementations in `scripts/`.
-The root `release.json` is a flat manifest with one scalar field per
-line. The development checks read the project's local-package subset
-of Pack's TOML configuration and reject unsupported fields rather than
-silently ignoring packages. Release metadata and all five pre-fingerprint output streams
+The numeric package version comes from `sdl3.ipkg`. The shared Bash
+helper `scripts/common.sh` defines SDL compatibility bounds and derives
+the release label, preserving the historical 0.99.0 candidate label.
+No separate release metadata file is required. The development checks
+read the project's local-package subset of Pack's TOML configuration
+and reject unsupported fields rather than silently ignoring packages.
+Canonical metadata and all five pre-fingerprint output streams
 contribute to the existing length-prefixed SHA-256 identity.
 
 From the repository root:

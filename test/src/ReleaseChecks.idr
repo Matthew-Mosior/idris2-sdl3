@@ -30,8 +30,9 @@ assert label False = die ("FAILED: release " ++ label)
 |||
 versionChecks : IO ()
 versionChecks = do
-  assert "release label" (bindingRelease == "1.0.0-rc.1")
-  assert "package version" (bindingPackageVersion == "0.99.0")
+  assert "package version" (bindingPackageVersion /= "" && bindingPackageVersion == generatedPackageVersion)
+  let expectedLabel = if bindingPackageVersion == "0.99.0" then "1.0.0-rc.1" else bindingPackageVersion
+  assert "release label" (bindingRelease == expectedLabel)
   assert "minimum SDL" (show minimumSDLVersion == "3.4.0")
   identity <- loadedNativeABI
   assert "native identity" (identity == expectedNativeABI)

@@ -3,7 +3,6 @@
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 [[ $# == 1 && -f $1 ]] || fail "Usage: $0 LIBRARY"
 path="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
-read_release
 header="$root/support/sdl3-idris.h"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/sdl3-abi.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT

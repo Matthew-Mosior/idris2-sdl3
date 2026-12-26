@@ -8,7 +8,7 @@ case $# in
     2) [[ $1 == --output-dir && -n $2 ]] || fail "Usage: $0 [--output-dir DIRECTORY]"; out=$2 ;;
     *) fail "Usage: $0 [--output-dir DIRECTORY]" ;;
 esac
-read_release
+read_binding_metadata
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/sdl3-generate.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 130' INT
@@ -157,7 +157,7 @@ cat "$inputs/callback-tail.c" >> "$native"
 cat "$inputs/callback-tail.idr.in" >> "$raw"
 
 # The fingerprint input is intentionally identical to the previous
-# release: six length-prefixed byte strings (manifest and five outputs),
+# release: six length-prefixed byte strings (metadata and five outputs),
 # using an eight-byte big-endian length before each component.
 canonical_release > "$tmp/release"
 fingerprint_bytes() {

@@ -10,39 +10,40 @@ fail() {
     exit 1
 }
 
-# release.json is an intentionally flat manifest, with one field per line.
-# Reject unexpected syntax, keys, duplicates and invalid numeric values.
-read_release() {
-    local line key value comma seen=" " state=0
-    local field='^[[:space:]]*"([a-z_]+)"[[:space:]]*:[[:space:]]*("[A-Za-z0-9._+-]+"|[0-9]+)[[:space:]]*(,?)[[:space:]]*$'
-    while IFS= read -r line || [[ -n $line ]]; do
-        case $state in
-            0) [[ $line == '{' ]] || fail "Invalid release manifest opening"; state=1 ;;
-            1)
-                [[ $line =~ $field ]] || fail "Invalid release manifest field: $line"
-                key=${BASH_REMATCH[1]}; value=${BASH_REMATCH[2]}; comma=${BASH_REMATCH[3]}
-                [[ $seen != *" $key "* ]] || fail "Duplicate release field: $key"
-                seen="$seen$key "
-                case $key in
-                    release) [[ $value == \"*\" ]] || fail "Invalid release label"; release=${value:1:${#value}-2} ;;
-                    package_version) [[ $value == \"*\" ]] || fail "Invalid package version"; package_version=${value:1:${#value}-2} ;;
-                    status) [[ $value == \"*\" ]] || fail "Invalid status"; release_status=${value:1:${#value}-2} ;;
-                    minimum_sdl_code) [[ $value =~ ^[1-9][0-9]*$ ]] || fail "Invalid minimum SDL"; minimum_sdl_code=$value ;;
-                    maximum_sdl_code_exclusive) [[ $value =~ ^[1-9][0-9]*$ ]] || fail "Invalid maximum SDL"; maximum_sdl_code_exclusive=$value ;;
-                    *) fail "Unknown release field: $key" ;;
-                esac
-                [[ $comma == , ]] || state=2
-                ;;
-            2) [[ $line == '}' ]] || fail "Invalid release manifest closing"; state=3 ;;
-            *) fail "Unexpected content after release manifest" ;;
-        esac
-    done < "$root/release.json"
-    [[ $state == 3 && $seen == *" release "* && $seen == *" package_version "* &&
-       $seen == *" status "* && $seen == *" minimum_sdl_code "* &&
-       $seen == *" maximum_sdl_code_exclusive "* ]] || fail "Incomplete release manifest"
-    [[ $package_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Invalid numeric package version"
+# Compatibility policy shared by generation and the native ABI checks.
+# Encoded SDL versions use major * 1000000 + minor * 1000 + patch.
+minimum_sdl_code=3004000
+maximum_sdl_code_exclusive=4000000
+
+# Read package metadata without evaluating the ipkg as shell code.
+ipkg_field() {
+    awk -v key="$2" '
+        $0 ~ "^" key "[[:space:]]*=" {
+            sub(/^[^=]*=[[:space:]]*/,""); sub(/[[:space:]]*$/,"")
+            sub(/^"/,""); sub(/"$/,""); print
+            if (++n > 1) exit 1
+        }
+    ' "$1"
 }
 
+read_binding_metadata() {
+    package_version=$(ipkg_field "$root/sdl3.ipkg" version) ||
+        fail "Unable to read a unique version from sdl3.ipkg"
+    [[ $package_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+        fail "Invalid or missing numeric package version in sdl3.ipkg"
+
+    # The historical candidate has a distinct human-readable release label.
+    # Other package versions use the numeric version directly.
+    release=$package_version
+    release_status=release
+    if [[ $package_version == 0.99.0 ]]; then
+        release=1.0.0-rc.1
+        release_status=release-candidate
+    fi
+}
+
+# Preserve the canonical byte encoding used by the original fingerprint.
+# This is serialized directly into the hash input, not read from a file.
 canonical_release() {
     printf '{"maximum_sdl_code_exclusive": %s, "minimum_sdl_code": %s, "package_version": "%s", "release": "%s", "status": "%s"}' \
         "$maximum_sdl_code_exclusive" "$minimum_sdl_code" "$package_version" "$release" "$release_status"
