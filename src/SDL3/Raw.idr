@@ -5186,19 +5186,19 @@ ticksNS1 = ffi prim__ticksNS
 |||
 export
 expectedShimABIFingerprint : Bits64
-expectedShimABIFingerprint = 17474836807337392697
+expectedShimABIFingerprint = 15648938141307789821
 
 ||| Release label independent of Idris package version syntax.
 |||
 export
 generatedReleaseLabel : String
-generatedReleaseLabel = "1.0.0-rc.1"
+generatedReleaseLabel = "0.1.0"
 
 ||| Numeric package version used by Pack.
 |||
 export
 generatedPackageVersion : String
-generatedPackageVersion = "0.99.0"
+generatedPackageVersion = "0.1.0"
 
 ||| Minimum encoded SDL version for this release.
 |||
