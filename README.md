@@ -869,8 +869,6 @@ backends that do not support it. The release checks do not replace
 testing on actual desktop hardware or profiling application-specific
 workloads.
 
-See [Validation](docs/Validation.md) for recorded validation results.
-
 ## Compatibility and limitations
 
 - SDL 3.4.0 or later within major version 3 is required. The linked
